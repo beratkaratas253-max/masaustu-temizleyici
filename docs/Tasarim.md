@@ -46,7 +46,7 @@ stateDiagram-v2
 | K7 | Önizlemeden sonra silinen veya değişen dosya işlenmez, nedeni kaydedilir; diğerleri devam eder | `DuzenlemeServisi` |
 | K8 | Gizli dosyalar, sistem dosyaları ve kısayollar (`.lnk`, `.url`) hiç listelenmez | `TaramaServisi` |
 
-Dosya sistemi ile veritabanı tek işlem (transaction) içinde olamaz. Dosya taşındıktan sonra veritabanı kaydı başarısız olursa dosya eski yerine döndürülür ve kullanıcı uyarılır.
+Dosya sistemi ile veritabanı tek işlem (transaction) içinde olamaz. Dosya taşındıktan sonra veritabanı kaydı başarısız olursa dosya eski yerine döndürülür ve kullanıcı uyarılır. Bilinen sınır: program tam taşıma anında zorla kapatılırsa o tek dosyanın kaydı `Bekliyor` kalabilir.
 
 ## 5. Katmanlar
 | Proje | İçerik | Başvurduğu |
@@ -123,8 +123,8 @@ erDiagram
     kurallar { int id PK
       int kategori_id FK "karantinada boş"
       varchar ad
-      enum tur "UZANTI, BOYUT, YAS"
-      enum islem "TASI, KARANTINA"
+      enum tur "Uzanti, Boyut, Yas"
+      enum islem "Tasi, Karantina"
       bigint esik_deger "bayt veya gün"
       int oncelik
       bool aktif }
@@ -137,7 +137,7 @@ erDiagram
     dosya_islemleri { int id PK
       int tarama_id FK
       int kural_id FK
-      varchar dosya_adi
+      enum islem
       varchar kaynak_yol
       varchar hedef_yol
       bigint boyut_bayt

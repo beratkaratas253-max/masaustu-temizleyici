@@ -23,6 +23,15 @@ public class Tarama
     /// <summary>Dışarıya salt okunur verilir; dosya yalnızca <see cref="IslemEkle"/> ile eklenir.</summary>
     public IReadOnlyList<DosyaIslemi> Islemler => _islemler.AsReadOnly();
 
+    /// <summary>Veritabanındaki kaydı, kayıtlı durumuyla yeniden oluşturur.</summary>
+    public static Tarama Yukle(int id, string klasorYolu, DateTime tarih, TaramaDurumu durum,
+        IEnumerable<DosyaIslemi> islemler)
+    {
+        var tarama = new Tarama(klasorYolu, tarih) { Id = id, Durum = durum };
+        tarama._islemler.AddRange(islemler);
+        return tarama;
+    }
+
     public void IslemEkle(DosyaIslemi islem)
     {
         ArgumentNullException.ThrowIfNull(islem);

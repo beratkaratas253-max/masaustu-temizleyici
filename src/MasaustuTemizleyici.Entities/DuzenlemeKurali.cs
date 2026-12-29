@@ -42,6 +42,9 @@ public abstract class DuzenlemeKurali
     /// <summary>Dosyanın bu kurala uyup uymadığını söyler. Her kural türü farklı karar verir.</summary>
     public abstract bool Eslesir(DosyaBilgisi dosya, DateTime simdi);
 
+    /// <summary>Kural yok edilmez, pasife alınır; böylece geçmiş kayıtları bozulmaz.</summary>
+    public void PasifeAl() => Aktif = false;
+
     protected bool UzantiUyuyor(DosyaBilgisi dosya) =>
         Uzantilar.Count == 0 || Uzantilar.Contains(dosya.Uzanti);
 
