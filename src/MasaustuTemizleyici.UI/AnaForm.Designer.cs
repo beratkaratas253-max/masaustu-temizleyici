@@ -20,6 +20,8 @@ partial class AnaForm
         menu = new MenuStrip();
         mnuKurallar = new ToolStripMenuItem();
         mnuKategoriler = new ToolStripMenuItem();
+        mnuKarantina = new ToolStripMenuItem();
+        mnuGecmis = new ToolStripMenuItem();
         lblKlasor = new Label();
         txtKlasor = new TextBox();
         btnSec = new Button();
@@ -41,7 +43,7 @@ partial class AnaForm
         // 
         // menu
         // 
-        menu.Items.AddRange(new ToolStripItem[] { mnuKurallar, mnuKategoriler });
+        menu.Items.AddRange(new ToolStripItem[] { mnuKurallar, mnuKategoriler, mnuKarantina, mnuGecmis });
         menu.Location = new Point(0, 0);
         menu.Name = "menu";
         menu.Size = new Size(960, 24);
@@ -57,6 +59,18 @@ partial class AnaForm
         mnuKategoriler.Name = "mnuKategoriler";
         mnuKategoriler.Text = "K&ategoriler";
         mnuKategoriler.Click += mnuKategoriler_Click;
+        // 
+        // mnuKarantina
+        // 
+        mnuKarantina.Name = "mnuKarantina";
+        mnuKarantina.Text = "Ka&rantina";
+        mnuKarantina.Click += mnuKarantina_Click;
+        // 
+        // mnuGecmis
+        // 
+        mnuGecmis.Name = "mnuGecmis";
+        mnuGecmis.Text = "&Geçmiş";
+        mnuGecmis.Click += mnuGecmis_Click;
         // 
         // lblKlasor
         // 
@@ -234,6 +248,8 @@ partial class AnaForm
     private MenuStrip menu;
     private ToolStripMenuItem mnuKurallar;
     private ToolStripMenuItem mnuKategoriler;
+    private ToolStripMenuItem mnuKarantina;
+    private ToolStripMenuItem mnuGecmis;
     private Label lblKlasor;
     private TextBox txtKlasor;
     private Button btnSec;

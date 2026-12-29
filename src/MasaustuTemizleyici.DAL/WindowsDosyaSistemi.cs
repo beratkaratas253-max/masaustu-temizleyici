@@ -1,6 +1,5 @@
 using MasaustuTemizleyici.Entities;
 using MasaustuTemizleyici.Entities.Arayuzler;
-using Microsoft.VisualBasic.FileIO;
 
 namespace MasaustuTemizleyici.DAL;
 
@@ -29,8 +28,7 @@ public class WindowsDosyaSistemi : IDosyaSistemi
         if (new DriveInfo(Path.GetPathRoot(yol)!).DriveType != DriveType.Fixed)
             throw new IOException("Bu sürücüde Geri Dönüşüm Kutusu yok, dosya gönderilmedi.");
 
-        // AllDialogs: dosya kutuya sığmayacak kadar büyükse Windows kalıcı silmeden önce sorar.
-        FileSystem.DeleteFile(yol, UIOption.AllDialogs, RecycleOption.SendToRecycleBin, UICancelOption.ThrowException);
+        GeriDonusumKutusu.Gonder(yol);
     }
 
     private static DosyaBilgisi BilgiyeCevir(FileInfo dosya) => new(

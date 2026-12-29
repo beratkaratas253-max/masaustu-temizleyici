@@ -10,31 +10,40 @@ public partial class AnaForm : Form
     private readonly DuzenlemeServisi _duzenlemeServisi;
     private readonly KuralServisi _kuralServisi;
     private readonly KategoriServisi _kategoriServisi;
+    private readonly KarantinaServisi _karantinaServisi;
+    private readonly GecmisServisi _gecmisServisi;
     private Tarama? _tarama;
 
     public AnaForm(TaramaServisi taramaServisi, DuzenlemeServisi duzenlemeServisi, KuralServisi kuralServisi,
-        KategoriServisi kategoriServisi)
+        KategoriServisi kategoriServisi, KarantinaServisi karantinaServisi, GecmisServisi gecmisServisi)
     {
         InitializeComponent();
         _taramaServisi = taramaServisi;
         _duzenlemeServisi = duzenlemeServisi;
         _kuralServisi = kuralServisi;
         _kategoriServisi = kategoriServisi;
+        _karantinaServisi = karantinaServisi;
+        _gecmisServisi = gecmisServisi;
         GeriAlDugmesiniYenile();
     }
 
-    private void mnuKurallar_Click(object? sender, EventArgs e)
-    {
-        using var form = new KurallarForm(_kuralServisi, _kategoriServisi);
-        form.ShowDialog(this);
-        OnizlemeyiTemizle(); // Kurallar değişmiş olabilir, eski önizleme geçersizdir.
-    }
+    private void mnuKurallar_Click(object? sender, EventArgs e) =>
+        EkranAc(new KurallarForm(_kuralServisi, _kategoriServisi));
 
-    private void mnuKategoriler_Click(object? sender, EventArgs e)
+    private void mnuKategoriler_Click(object? sender, EventArgs e) => EkranAc(new KategorilerForm(_kategoriServisi));
+
+    private void mnuKarantina_Click(object? sender, EventArgs e) => EkranAc(new KarantinaForm(_karantinaServisi));
+
+    private void mnuGecmis_Click(object? sender, EventArgs e) => EkranAc(new GecmisForm(_gecmisServisi, _duzenlemeServisi));
+
+    private void EkranAc(Form form)
     {
-        using var form = new KategorilerForm(_kategoriServisi);
-        form.ShowDialog(this);
+        using (form)
+            form.ShowDialog(this);
+
+        // Kurallar veya dosyalar değişmiş olabilir, eski önizleme geçersizdir.
         OnizlemeyiTemizle();
+        GeriAlDugmesiniYenile();
     }
 
     private void btnSec_Click(object? sender, EventArgs e)
