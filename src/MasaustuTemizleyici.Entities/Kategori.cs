@@ -3,13 +3,16 @@ namespace MasaustuTemizleyici.Entities;
 /// <summary>Dosyaların toplanacağı grup, örneğin Fotoğraf → "Fotograflar" klasörü.</summary>
 public class Kategori
 {
+    /// <summary>Gereksiz dosyaların taşındığı klasör. Kategori klasörü olarak kullanılamaz.</summary>
+    public const string KarantinaKlasoru = "_Karantina";
+
     public Kategori(string ad, string klasorAdi)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(ad);
-        ArgumentException.ThrowIfNullOrWhiteSpace(klasorAdi);
+        if (string.IsNullOrWhiteSpace(ad))
+            throw new ArgumentException("Kategori adı boş bırakılamaz.");
 
         Ad = ad.Trim();
-        KlasorAdi = klasorAdi.Trim();
+        KlasorAdi = KlasorAdiniDogrula(klasorAdi);
         Aktif = true;
     }
 
@@ -18,4 +21,17 @@ public class Kategori
     public string Ad { get; private set; }
     public string KlasorAdi { get; private set; }
     public bool Aktif { get; private set; }
+
+    /// <summary>Hedef, taranan klasörün dışına çıkamasın diye yalnızca düz bir klasör adı kabul edilir.</summary>
+    private static string KlasorAdiniDogrula(string klasorAdi)
+    {
+        string sade = (klasorAdi ?? "").Trim();
+        if (sade.Length == 0)
+            throw new ArgumentException("Klasör adı boş bırakılamaz.");
+        if (sade.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || sade.EndsWith('.'))
+            throw new ArgumentException($"Geçersiz klasör adı: '{klasorAdi}'");
+        if (sade.Equals(KarantinaKlasoru, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException($"{KarantinaKlasoru} adı karantina için ayrılmıştır.");
+        return sade;
+    }
 }
