@@ -18,6 +18,12 @@ public class BellekKuralDeposu : IKuralDeposu
     // Aynı nesne tutulduğu için değişiklik zaten bellektedir.
     public void Guncelle(DuzenlemeKurali kural) { }
 
+    public void Degistir(DuzenlemeKurali eski, DuzenlemeKurali yeni)
+    {
+        Ekle(yeni);
+        eski.PasifeAl();
+    }
+
     public IReadOnlyList<DuzenlemeKurali> Listele(bool yalnizAktif) =>
         _kurallar.Where(k => k.Aktif || !yalnizAktif).ToList();
 }

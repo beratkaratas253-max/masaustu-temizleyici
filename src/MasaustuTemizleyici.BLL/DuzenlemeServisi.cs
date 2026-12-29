@@ -9,7 +9,7 @@ public class DuzenlemeServisi(IDosyaSistemi dosyaSistemi, ITaramaDeposu taramaDe
     /// <summary>Kullanıcının onayını kaydeder. Bu adımda hiçbir dosya taşınmaz.</summary>
     public void Onayla(Tarama tarama)
     {
-        KuralaUyarak(tarama.Onayla);
+        Yardimcilar.KuralaUyarak(tarama.Onayla);
         taramaDeposu.Ekle(tarama);
     }
 
@@ -146,11 +146,5 @@ public class DuzenlemeServisi(IDosyaSistemi dosyaSistemi, ITaramaDeposu taramaDe
         for (int sira = 1; dosyaSistemi.BilgiAl(aday) is not null; sira++)
             aday = Path.Combine(klasor, $"{ad} ({sira}){uzanti}");
         return aday;
-    }
-
-    private static void KuralaUyarak(Action islem)
-    {
-        try { islem(); }
-        catch (InvalidOperationException hata) { throw new IsKuraliException(hata.Message, hata); }
     }
 }
