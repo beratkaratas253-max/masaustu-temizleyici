@@ -16,10 +16,13 @@ static class Program
         var kurallar = new BellekKuralDeposu();
         OrnekVeriEkle(kategoriler, kurallar);
 
-        var taramaServisi = new TaramaServisi(new WindowsDosyaSistemi(), kurallar, kategoriler,
+        var dosyaSistemi = new WindowsDosyaSistemi();
+        var taramaServisi = new TaramaServisi(dosyaSistemi, kurallar, kategoriler,
             KlasorGuvenligi.BuBilgisayarIcin(), () => DateTime.Now);
 
-        Application.Run(new AnaForm(taramaServisi));
+        var duzenlemeServisi = new DuzenlemeServisi(dosyaSistemi, new BellekTaramaDeposu());
+
+        Application.Run(new AnaForm(taramaServisi, duzenlemeServisi));
     }
 
     private static void OrnekVeriEkle(BellekKategoriDeposu kategoriler, BellekKuralDeposu kurallar)
