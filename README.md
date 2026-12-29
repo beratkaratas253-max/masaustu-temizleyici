@@ -6,7 +6,7 @@ Fotoğraf, video ve belgeler kendi klasörlerine toplanır, gereksiz dosyalar ay
 **Ders:** IYZ2209 Nesne Yönelimli Programlama, 2026-2027 Güz
 **Grup:** G27 (Berat Zahid Karataş, Muhammed Ünlü)
 **Proje panosu:** [G27 Masaüstü Temizleyici](https://github.com/users/beratkaratas253-max/projects/1)
-**Durum:** Geliştiriliyor. Tarama, önizleme, uygulama ve geri alma çalışıyor.
+**Durum:** Geliştiriliyor. Tarama, düzenleme, geri alma, kural ve kategori yönetimi çalışıyor.
 
 ## Teknolojiler
 - C#, .NET 10, Windows Forms
@@ -36,6 +36,8 @@ Fotoğraf, video ve belgeler kendi klasörlerine toplanır, gereksiz dosyalar ay
 2. Listeyi inceleyin, istemediğiniz dosyanın işaretini kaldırın.
 3. **Uygula**'ya basıp onaylayın. Dosyalar seçilen klasörün içindeki kategori klasörlerine taşınır.
 4. Vazgeçerseniz **Son işlemi geri al** dosyaları eski yerine koyar. Program kapatılıp açılsa da çalışır.
+5. Üstteki menüden **Kurallar** ve **Kategoriler** ekranlarını açıp kendi düzeninizi kurabilirsiniz.
+   Kayıtlar yok edilmez, pasife alınır.
 
 Denemek için sahte dosyalarla örnek bir klasör hazırlanabilir:
 ```

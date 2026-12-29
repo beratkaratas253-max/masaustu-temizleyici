@@ -17,6 +17,9 @@ partial class AnaForm
 
     private void InitializeComponent()
     {
+        menu = new MenuStrip();
+        mnuKurallar = new ToolStripMenuItem();
+        mnuKategoriler = new ToolStripMenuItem();
         lblKlasor = new Label();
         txtKlasor = new TextBox();
         btnSec = new Button();
@@ -32,20 +35,40 @@ partial class AnaForm
         btnGeriAl = new Button();
         btnVazgec = new Button();
         btnUygula = new Button();
+        menu.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvOnizleme).BeginInit();
         SuspendLayout();
+        // 
+        // menu
+        // 
+        menu.Items.AddRange(new ToolStripItem[] { mnuKurallar, mnuKategoriler });
+        menu.Location = new Point(0, 0);
+        menu.Name = "menu";
+        menu.Size = new Size(960, 24);
+        // 
+        // mnuKurallar
+        // 
+        mnuKurallar.Name = "mnuKurallar";
+        mnuKurallar.Text = "&Kurallar";
+        mnuKurallar.Click += mnuKurallar_Click;
+        // 
+        // mnuKategoriler
+        // 
+        mnuKategoriler.Name = "mnuKategoriler";
+        mnuKategoriler.Text = "K&ategoriler";
+        mnuKategoriler.Click += mnuKategoriler_Click;
         // 
         // lblKlasor
         // 
         lblKlasor.AutoSize = true;
-        lblKlasor.Location = new Point(16, 21);
+        lblKlasor.Location = new Point(16, 51);
         lblKlasor.Name = "lblKlasor";
         lblKlasor.Text = "Klasör:";
         // 
         // txtKlasor
         // 
         txtKlasor.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtKlasor.Location = new Point(72, 17);
+        txtKlasor.Location = new Point(72, 47);
         txtKlasor.Name = "txtKlasor";
         txtKlasor.Size = new Size(664, 23);
         txtKlasor.TabIndex = 0;
@@ -53,7 +76,7 @@ partial class AnaForm
         // btnSec
         // 
         btnSec.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnSec.Location = new Point(748, 14);
+        btnSec.Location = new Point(748, 44);
         btnSec.Name = "btnSec";
         btnSec.Size = new Size(92, 30);
         btnSec.TabIndex = 1;
@@ -64,7 +87,7 @@ partial class AnaForm
         // btnTara
         // 
         btnTara.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnTara.Location = new Point(852, 14);
+        btnTara.Location = new Point(852, 44);
         btnTara.Name = "btnTara";
         btnTara.Size = new Size(92, 30);
         btnTara.TabIndex = 2;
@@ -82,12 +105,12 @@ partial class AnaForm
         dgvOnizleme.BackgroundColor = SystemColors.Window;
         dgvOnizleme.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvOnizleme.Columns.AddRange(new DataGridViewColumn[] { colSec, colDosya, colBoyut, colIslem, colHedef, colKural });
-        dgvOnizleme.Location = new Point(16, 58);
+        dgvOnizleme.Location = new Point(16, 88);
         dgvOnizleme.MultiSelect = false;
         dgvOnizleme.Name = "dgvOnizleme";
         dgvOnizleme.RowHeadersVisible = false;
         dgvOnizleme.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvOnizleme.Size = new Size(928, 420);
+        dgvOnizleme.Size = new Size(928, 390);
         dgvOnizleme.TabIndex = 3;
         dgvOnizleme.CellValueChanged += dgvOnizleme_CellValueChanged;
         dgvOnizleme.CurrentCellDirtyStateChanged += dgvOnizleme_CurrentCellDirtyStateChanged;
@@ -193,17 +216,24 @@ partial class AnaForm
         Controls.Add(btnGeriAl);
         Controls.Add(btnVazgec);
         Controls.Add(btnUygula);
+        Controls.Add(menu);
+        MainMenuStrip = menu;
         MinimumSize = new Size(760, 420);
         Name = "AnaForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Masaüstü Temizleyici";
         ((System.ComponentModel.ISupportInitialize)dgvOnizleme).EndInit();
+        menu.ResumeLayout(false);
+        menu.PerformLayout();
         ResumeLayout(false);
         PerformLayout();
     }
 
     #endregion
 
+    private MenuStrip menu;
+    private ToolStripMenuItem mnuKurallar;
+    private ToolStripMenuItem mnuKategoriler;
     private Label lblKlasor;
     private TextBox txtKlasor;
     private Button btnSec;

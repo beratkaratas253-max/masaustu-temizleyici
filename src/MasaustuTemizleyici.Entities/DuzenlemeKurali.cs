@@ -11,6 +11,8 @@ public abstract class DuzenlemeKurali
     {
         if (string.IsNullOrWhiteSpace(ad))
             throw new ArgumentException("Kural adı boş bırakılamaz.");
+        if (ad.Trim().Length > 100)
+            throw new ArgumentException("Kural adı en fazla 100 karakter olabilir.");
         if (oncelik < 1)
             throw new ArgumentException("Öncelik en az 1 olmalıdır.");
         if (islem == KuralIslemi.Tasi && kategoriId is null)
@@ -45,6 +47,8 @@ public abstract class DuzenlemeKurali
     /// <summary>Kural yok edilmez, pasife alınır; böylece geçmiş kayıtları bozulmaz.</summary>
     public void PasifeAl() => Aktif = false;
 
+    public void AktifEt() => Aktif = true;
+
     protected bool UzantiUyuyor(DosyaBilgisi dosya) =>
         Uzantilar.Count == 0 || Uzantilar.Contains(dosya.Uzanti);
 
@@ -52,7 +56,7 @@ public abstract class DuzenlemeKurali
     private static string UzantiyiDuzelt(string uzanti)
     {
         string sade = uzanti.Trim().TrimStart('.').ToLowerInvariant();
-        if (sade.Length == 0 || sade.Contains('.') || sade.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+        if (sade.Length is 0 or > 40 || sade.Contains('.') || sade.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             throw new ArgumentException($"Geçersiz uzantı: '{uzanti}'");
         return "." + sade;
     }

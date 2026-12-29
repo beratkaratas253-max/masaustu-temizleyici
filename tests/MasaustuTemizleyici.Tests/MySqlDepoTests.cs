@@ -64,6 +64,21 @@ public class MySqlDepoTests : IClassFixture<MySqlTestOrtami>
     }
 
     [MySqlFact]
+    public void KuralDegisince_YeniSurumEklenirEskisiPasifOlur()
+    {
+        var eski = new UzantiKurali("Müzik", 7, KuralIslemi.Karantina, null, [".mp3"]);
+        Kurallar.Ekle(eski);
+        var yeni = new UzantiKurali("Müzik", 7, KuralIslemi.Karantina, null, [".mp3", ".flac"]);
+
+        Kurallar.Degistir(eski, yeni);
+
+        DuzenlemeKurali okunan = Assert.Single(Kurallar.Listele(true), k => k.Ad == "Müzik");
+        Assert.Equal(yeni.Id, okunan.Id);
+        Assert.Equal([".flac", ".mp3"], okunan.Uzantilar);
+        Assert.False(Kurallar.Listele(false).Single(k => k.Id == eski.Id).Aktif);
+    }
+
+    [MySqlFact]
     public void Tarama_DosyaAdindakiTirnakVeEmojiyleSaklanir()
     {
         // Parametreli sorgu kullanılmasaydı bu ad SQL komutunu bozardı.

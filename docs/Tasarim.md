@@ -145,7 +145,7 @@ erDiagram
       enum durum
       varchar hata_mesaji }
 ```
-Kurallar ve kategoriler silinmez, pasife alınır; böylece geçmiş kayıtları bozulmaz. Eşleşen dosya yoksa tarama kaydedilmez.
+Kurallar ve kategoriler silinmez, pasife alınır; böylece geçmiş kayıtları bozulmaz. Bir kural değiştirilince yeni sürümü eklenir, eski sürümü pasif olarak saklanır; geçmişteki işlem hangi kuralla yapıldıysa onu gösterir. Eşleşen dosya yoksa tarama kaydedilmez.
 
 ## 8. Ekranlar
 ```

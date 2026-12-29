@@ -8,14 +8,33 @@ public partial class AnaForm : Form
 {
     private readonly TaramaServisi _taramaServisi;
     private readonly DuzenlemeServisi _duzenlemeServisi;
+    private readonly KuralServisi _kuralServisi;
+    private readonly KategoriServisi _kategoriServisi;
     private Tarama? _tarama;
 
-    public AnaForm(TaramaServisi taramaServisi, DuzenlemeServisi duzenlemeServisi)
+    public AnaForm(TaramaServisi taramaServisi, DuzenlemeServisi duzenlemeServisi, KuralServisi kuralServisi,
+        KategoriServisi kategoriServisi)
     {
         InitializeComponent();
         _taramaServisi = taramaServisi;
         _duzenlemeServisi = duzenlemeServisi;
+        _kuralServisi = kuralServisi;
+        _kategoriServisi = kategoriServisi;
         GeriAlDugmesiniYenile();
+    }
+
+    private void mnuKurallar_Click(object? sender, EventArgs e)
+    {
+        using var form = new KurallarForm(_kuralServisi, _kategoriServisi);
+        form.ShowDialog(this);
+        OnizlemeyiTemizle(); // Kurallar değişmiş olabilir, eski önizleme geçersizdir.
+    }
+
+    private void mnuKategoriler_Click(object? sender, EventArgs e)
+    {
+        using var form = new KategorilerForm(_kategoriServisi);
+        form.ShowDialog(this);
+        OnizlemeyiTemizle();
     }
 
     private void btnSec_Click(object? sender, EventArgs e)
@@ -203,10 +222,7 @@ public partial class AnaForm : Form
         Uyar(baslik + Environment.NewLine + Environment.NewLine + liste);
     }
 
-    private bool Sor(string soru) =>
-        MessageBox.Show(this, soru, "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
-            MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+    private bool Sor(string soru) => Mesaj.Sor(this, soru);
 
-    private void Uyar(string mesaj) =>
-        MessageBox.Show(this, mesaj, "İşlem yapılamadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    private void Uyar(string mesaj) => Mesaj.Uyar(this, mesaj);
 }

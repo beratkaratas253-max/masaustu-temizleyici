@@ -34,6 +34,9 @@ static class Program
             KlasorGuvenligi.BuBilgisayarIcin(), () => DateTime.Now);
         var duzenlemeServisi = new DuzenlemeServisi(dosyaSistemi, taramaDeposu);
 
-        return new AnaForm(taramaServisi, duzenlemeServisi);
+        var kuralServisi = new KuralServisi(kuralDeposu, kategoriDeposu);
+        var kategoriServisi = new KategoriServisi(kategoriDeposu, kuralDeposu);
+
+        return new AnaForm(taramaServisi, duzenlemeServisi, kuralServisi, kategoriServisi);
     }
 }

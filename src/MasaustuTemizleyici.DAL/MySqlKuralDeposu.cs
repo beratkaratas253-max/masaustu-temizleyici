@@ -6,7 +6,20 @@ namespace MasaustuTemizleyici.DAL;
 
 public class MySqlKuralDeposu(string baglantiMetni) : MySqlDeposu(baglantiMetni), IKuralDeposu
 {
-    public int Ekle(DuzenlemeKurali kural) => TekIslemde((baglanti, islem) =>
+    public int Ekle(DuzenlemeKurali kural) =>
+        kural.Id = TekIslemde((baglanti, islem) => Yaz(baglanti, islem, kural));
+
+    public void Degistir(DuzenlemeKurali eski, DuzenlemeKurali yeni) =>
+        yeni.Id = TekIslemde((baglanti, islem) =>
+        {
+            using MySqlCommand komut = Komut(baglanti, islem,
+                "UPDATE kurallar SET aktif = FALSE WHERE id = @id", ("@id", eski.Id));
+            komut.ExecuteNonQuery();
+            return Yaz(baglanti, islem, yeni);
+        });
+
+    /// <summary>Kuralı ve uzantılarını yazar, yeni kimliği döndürür.</summary>
+    private static int Yaz(MySqlConnection baglanti, MySqlTransaction islem, DuzenlemeKurali kural)
     {
         using MySqlCommand komut = Komut(baglanti, islem,
             """
@@ -22,10 +35,10 @@ public class MySqlKuralDeposu(string baglantiMetni) : MySqlDeposu(baglantiMetni)
                 "INSERT INTO kural_uzantilari (kural_id, uzanti) VALUES (@id, @uzanti)", ("@id", id), ("@uzanti", uzanti));
             uzantiKomutu.ExecuteNonQuery();
         }
-        return kural.Id = id;
-    });
+        return id;
+    }
 
-    /// <summary>Kuralın kendi alanlarını günceller. Uzantı listesi değişmez.</summary>
+    /// <summary>Kuralın kendi alanlarını günceller. Uzantı değişikliği için <see cref="Degistir"/> kullanılır.</summary>
     public void Guncelle(DuzenlemeKurali kural) => Calistir(baglanti =>
     {
         using MySqlCommand komut = Komut(baglanti, null,
