@@ -1,4 +1,5 @@
 using MasaustuTemizleyici.DAL;
+using MasaustuTemizleyici.Entities;
 using MySqlConnector;
 
 namespace MasaustuTemizleyici.Tests;
@@ -53,6 +54,13 @@ public class MySqlTestOrtami
     {
         if (DepoKlasoru is null) return null;
         string dosya = Path.Combine(DepoKlasoru, "src", "MasaustuTemizleyici.UI", BaglantiAyari.DosyaAdi);
-        return File.Exists(dosya) ? BaglantiAyari.Oku(dosya, "Test") : null;
+        try
+        {
+            return BaglantiAyari.Oku(dosya, "Test");
+        }
+        catch (VeriErisimException)
+        {
+            return null; // Dosya veya Test bağlantısı yok, MySQL testleri atlanır.
+        }
     }
 }
