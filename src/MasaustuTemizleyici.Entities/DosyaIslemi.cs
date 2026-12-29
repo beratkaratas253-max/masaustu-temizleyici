@@ -26,6 +26,11 @@ public class DosyaIslemi
     public IslemDurumu Durum { get; private set; }
     public string? HataMesaji { get; private set; }
 
+    /// <summary>Veritabanındaki kaydı, kayıtlı durumuyla yeniden oluşturur.</summary>
+    public static DosyaIslemi Yukle(int id, DosyaBilgisi dosya, int kuralId, string kuralAdi, KuralIslemi islem,
+        string hedefYol, IslemDurumu durum, string? hataMesaji) =>
+        new(dosya, kuralId, kuralAdi, islem, hedefYol) { Id = id, Durum = durum, HataMesaji = hataMesaji };
+
     /// <summary>Kullanıcı önizlemede dosyanın işaretini kaldırdığında çağrılır.</summary>
     public void HaricTut() => DurumDegistir(IslemDurumu.Bekliyor, IslemDurumu.Haric);
 

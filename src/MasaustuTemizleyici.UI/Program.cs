@@ -10,31 +10,30 @@ static class Program
     static void Main()
     {
         ApplicationConfiguration.Initialize();
-
-        // Nesneler yalnızca burada birbirine bağlanır. MySQL depoları hazır olunca bellek depolarının yerini alacak.
-        var kategoriler = new BellekKategoriDeposu();
-        var kurallar = new BellekKuralDeposu();
-        OrnekVeriEkle(kategoriler, kurallar);
-
-        var dosyaSistemi = new WindowsDosyaSistemi();
-        var taramaServisi = new TaramaServisi(dosyaSistemi, kurallar, kategoriler,
-            KlasorGuvenligi.BuBilgisayarIcin(), () => DateTime.Now);
-
-        var duzenlemeServisi = new DuzenlemeServisi(dosyaSistemi, new BellekTaramaDeposu());
-
-        Application.Run(new AnaForm(taramaServisi, duzenlemeServisi));
+        try
+        {
+            Application.Run(AnaFormuHazirla());
+        }
+        catch (VeriErisimException hata)
+        {
+            MessageBox.Show(hata.Message, "Masaüstü Temizleyici açılamadı", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
-    private static void OrnekVeriEkle(BellekKategoriDeposu kategoriler, BellekKuralDeposu kurallar)
+    /// <summary>Nesneler yalnızca burada birbirine bağlanır.</summary>
+    private static AnaForm AnaFormuHazirla()
     {
-        int fotograf = kategoriler.Ekle(new Kategori("Fotoğraf", "Fotograflar"));
-        int video = kategoriler.Ekle(new Kategori("Video", "Videolar"));
-        int belge = kategoriler.Ekle(new Kategori("Belge", "Belgeler"));
+        string baglanti = BaglantiAyari.Oku(Path.Combine(AppContext.BaseDirectory, BaglantiAyari.DosyaAdi));
+        var kategoriDeposu = new MySqlKategoriDeposu(baglanti);
+        var kuralDeposu = new MySqlKuralDeposu(baglanti);
+        var taramaDeposu = new MySqlTaramaDeposu(baglanti);
+        kategoriDeposu.Listele(yalnizAktif: true); // Bağlantı sorunu varsa pencere açılmadan anlaşılsın.
 
-        kurallar.Ekle(new UzantiKurali("Yarım kalan ve geçici dosyalar", 1, KuralIslemi.Karantina, null, [".tmp", ".crdownload"]));
-        kurallar.Ekle(new YasKurali("30 günden eski kurulumlar", 2, KuralIslemi.Karantina, null, 30, [".exe", ".msi"]));
-        kurallar.Ekle(new UzantiKurali("Fotoğraflar", 3, KuralIslemi.Tasi, fotograf, [".jpg", ".jpeg", ".png", ".gif", ".webp", ".heic"]));
-        kurallar.Ekle(new UzantiKurali("Videolar", 4, KuralIslemi.Tasi, video, [".mp4", ".mov", ".mkv", ".avi"]));
-        kurallar.Ekle(new UzantiKurali("Belgeler", 5, KuralIslemi.Tasi, belge, [".pdf", ".docx", ".xlsx", ".pptx", ".txt"]));
+        var dosyaSistemi = new WindowsDosyaSistemi();
+        var taramaServisi = new TaramaServisi(dosyaSistemi, kuralDeposu, kategoriDeposu,
+            KlasorGuvenligi.BuBilgisayarIcin(), () => DateTime.Now);
+        var duzenlemeServisi = new DuzenlemeServisi(dosyaSistemi, taramaDeposu);
+
+        return new AnaForm(taramaServisi, duzenlemeServisi);
     }
 }

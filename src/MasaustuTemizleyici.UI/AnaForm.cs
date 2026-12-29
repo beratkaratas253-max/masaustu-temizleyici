@@ -36,7 +36,7 @@ public partial class AnaForm : Form
         {
             _tarama = _taramaServisi.Tara(txtKlasor.Text);
         }
-        catch (IsKuraliException hata)
+        catch (Exception hata) when (hata is IsKuraliException or VeriErisimException)
         {
             Uyar(hata.Message);
             return;
@@ -78,7 +78,7 @@ public partial class AnaForm : Form
             _duzenlemeServisi.Onayla(tarama);
             _duzenlemeServisi.Uygula(tarama);
         }
-        catch (IsKuraliException hata)
+        catch (Exception hata) when (hata is IsKuraliException or VeriErisimException)
         {
             Uyar(hata.Message);
             return;
@@ -96,7 +96,16 @@ public partial class AnaForm : Form
 
     private void btnGeriAl_Click(object? sender, EventArgs e)
     {
-        Tarama? tarama = _duzenlemeServisi.SonGeriAlinabilir();
+        Tarama? tarama;
+        try
+        {
+            tarama = _duzenlemeServisi.SonGeriAlinabilir();
+        }
+        catch (VeriErisimException hata)
+        {
+            Uyar(hata.Message);
+            return;
+        }
         if (tarama is null) return;
 
         int adet = tarama.Islemler.Count(i => i.Durum == IslemDurumu.Basarili);
@@ -107,7 +116,7 @@ public partial class AnaForm : Form
         {
             _duzenlemeServisi.GeriAl(tarama);
         }
-        catch (IsKuraliException hata)
+        catch (Exception hata) when (hata is IsKuraliException or VeriErisimException)
         {
             Uyar(hata.Message);
             return;
@@ -168,8 +177,18 @@ public partial class AnaForm : Form
             + $"toplam {BoyutBicimi.Yaz(secili.Sum(i => i.Dosya.BoyutBayt))}.";
     }
 
-    private void GeriAlDugmesiniYenile() =>
-        btnGeriAl.Enabled = _duzenlemeServisi.SonGeriAlinabilir() is not null;
+    private void GeriAlDugmesiniYenile()
+    {
+        try
+        {
+            btnGeriAl.Enabled = _duzenlemeServisi.SonGeriAlinabilir() is not null;
+        }
+        catch (VeriErisimException)
+        {
+            // Bağlantı hatası, işlemi başlatan düğmede zaten gösterilir.
+            btnGeriAl.Enabled = false;
+        }
+    }
 
     private void SorunlulariGoster(string baslik, Tarama tarama)
     {

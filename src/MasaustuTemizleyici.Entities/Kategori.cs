@@ -22,6 +22,9 @@ public class Kategori
     public string KlasorAdi { get; private set; }
     public bool Aktif { get; private set; }
 
+    /// <summary>Kategori yok edilmez, pasife alınır; böylece eski kayıtlar bozulmaz.</summary>
+    public void PasifeAl() => Aktif = false;
+
     /// <summary>Hedef, taranan klasörün dışına çıkamasın diye yalnızca düz bir klasör adı kabul edilir.</summary>
     private static string KlasorAdiniDogrula(string klasorAdi)
     {

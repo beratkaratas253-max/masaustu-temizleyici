@@ -36,10 +36,7 @@ public class DuzenlemeServisi(IDosyaSistemi dosyaSistemi, ITaramaDeposu taramaDe
             throw new IsKuraliException("Bu işlem geri alınamaz veya zaten geri alındı.");
 
         foreach (DosyaIslemi islem in tarama.Islemler.Where(i => i.Durum == IslemDurumu.Basarili))
-        {
             DosyayiGeriGetir(islem);
-            taramaDeposu.IslemGuncelle(islem);
-        }
 
         if (tarama.Islemler.Any(i => i.Durum == IslemDurumu.Basarili))
             return;
@@ -97,20 +94,38 @@ public class DuzenlemeServisi(IDosyaSistemi dosyaSistemi, ITaramaDeposu taramaDe
 
     private void DosyayiGeriGetir(DosyaIslemi islem)
     {
+        string? eskiYer = null;
         try
         {
             if (dosyaSistemi.BilgiAl(islem.HedefYol) is null)
             {
                 islem.GeriAlinamadi("Dosya taşındığı klasörde bulunamadı.");
-                return;
             }
-            dosyaSistemi.KlasorOlustur(Path.GetDirectoryName(islem.Dosya.TamYol)!);
-            dosyaSistemi.Tasi(islem.HedefYol, BosYolBul(islem.Dosya.TamYol));
-            islem.GeriAlindiOlarakIsaretle();
+            else
+            {
+                dosyaSistemi.KlasorOlustur(Path.GetDirectoryName(islem.Dosya.TamYol)!);
+                string bosYol = BosYolBul(islem.Dosya.TamYol);
+                dosyaSistemi.Tasi(islem.HedefYol, bosYol);
+                eskiYer = bosYol;
+                islem.GeriAlindiOlarakIsaretle();
+            }
         }
         catch (Exception hata) when (hata is IOException or UnauthorizedAccessException)
         {
             islem.GeriAlinamadi("Geri taşınamadı: " + hata.Message);
+        }
+
+        try
+        {
+            taramaDeposu.IslemGuncelle(islem);
+        }
+        catch (Exception hata)
+        {
+            // Kayıtla disk aynı kalsın: geri alma kaydedilemediyse dosya hedefine döndürülür.
+            if (eskiYer is not null)
+                dosyaSistemi.Tasi(eskiYer, islem.HedefYol);
+            throw new IsKuraliException(
+                $"{islem.Dosya.Ad} için sonuç kaydedilemedi, geri alma durduruldu. Daha sonra yeniden deneyin.", hata);
         }
     }
 
