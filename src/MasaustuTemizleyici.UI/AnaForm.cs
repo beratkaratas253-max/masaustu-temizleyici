@@ -7,12 +7,15 @@ namespace MasaustuTemizleyici.UI;
 public partial class AnaForm : Form
 {
     private readonly TaramaServisi _taramaServisi;
+    private readonly DuzenlemeServisi _duzenlemeServisi;
     private Tarama? _tarama;
 
-    public AnaForm(TaramaServisi taramaServisi)
+    public AnaForm(TaramaServisi taramaServisi, DuzenlemeServisi duzenlemeServisi)
     {
         InitializeComponent();
         _taramaServisi = taramaServisi;
+        _duzenlemeServisi = duzenlemeServisi;
+        GeriAlDugmesiniYenile();
     }
 
     private void btnSec_Click(object? sender, EventArgs e)
@@ -61,6 +64,66 @@ public partial class AnaForm : Form
 
     private void btnVazgec_Click(object? sender, EventArgs e) => OnizlemeyiTemizle();
 
+    private void btnUygula_Click(object? sender, EventArgs e)
+    {
+        if (_tarama is null) return;
+
+        Tarama tarama = _tarama;
+        int secili = tarama.Islemler.Count(i => i.Durum == IslemDurumu.Bekliyor);
+        if (!Sor($"{secili} dosya listedeki klasörlere taşınacak. Onaylıyor musunuz?"))
+            return;
+
+        try
+        {
+            _duzenlemeServisi.Onayla(tarama);
+            _duzenlemeServisi.Uygula(tarama);
+        }
+        catch (IsKuraliException hata)
+        {
+            Uyar(hata.Message);
+            return;
+        }
+        finally
+        {
+            OnizlemeyiTemizle();
+            GeriAlDugmesiniYenile();
+        }
+
+        int tasinan = tarama.Islemler.Count(i => i.Durum == IslemDurumu.Basarili);
+        lblOzet.Text = $"{tasinan} dosya düzenlendi.";
+        SorunlulariGoster($"{tasinan} dosya düzenlendi, bazı dosyalar işlenemedi:", tarama);
+    }
+
+    private void btnGeriAl_Click(object? sender, EventArgs e)
+    {
+        Tarama? tarama = _duzenlemeServisi.SonGeriAlinabilir();
+        if (tarama is null) return;
+
+        int adet = tarama.Islemler.Count(i => i.Durum == IslemDurumu.Basarili);
+        if (!Sor($"{tarama.KlasorYolu} klasöründeki {adet} dosya eski yerine taşınacak. Onaylıyor musunuz?"))
+            return;
+
+        try
+        {
+            _duzenlemeServisi.GeriAl(tarama);
+        }
+        catch (IsKuraliException hata)
+        {
+            Uyar(hata.Message);
+            return;
+        }
+        finally
+        {
+            OnizlemeyiTemizle();
+            GeriAlDugmesiniYenile();
+        }
+
+        int donen = tarama.Islemler.Count(i => i.Durum == IslemDurumu.GeriAlindi);
+        lblOzet.Text = $"{donen} dosya eski yerine taşındı.";
+        if (tarama.Durum != TaramaDurumu.GeriAlindi)
+            SorunlulariGoster("Bazı dosyalar geri alınamadı:", tarama);
+    }
+
     // İşaret kutusu değişikliği, hücreden çıkmayı beklemeden işlensin.
     private void dgvOnizleme_CurrentCellDirtyStateChanged(object? sender, EventArgs e)
     {
@@ -86,6 +149,7 @@ public partial class AnaForm : Form
         _tarama = null;
         dgvOnizleme.Rows.Clear();
         btnVazgec.Enabled = false;
+        btnUygula.Enabled = false;
         lblOzet.Text = "Bir klasör seçip Tara düğmesine basın.";
     }
 
@@ -99,9 +163,30 @@ public partial class AnaForm : Form
         }
 
         List<DosyaIslemi> secili = _tarama.Islemler.Where(i => i.Durum == IslemDurumu.Bekliyor).ToList();
+        btnUygula.Enabled = secili.Count > 0;
         lblOzet.Text = $"{_tarama.Islemler.Count} dosyadan {secili.Count} tanesi seçili, "
             + $"toplam {BoyutBicimi.Yaz(secili.Sum(i => i.Dosya.BoyutBayt))}.";
     }
+
+    private void GeriAlDugmesiniYenile() =>
+        btnGeriAl.Enabled = _duzenlemeServisi.SonGeriAlinabilir() is not null;
+
+    private void SorunlulariGoster(string baslik, Tarama tarama)
+    {
+        List<string> satirlar = tarama.Islemler.Where(i => i.HataMesaji is not null)
+            .Select(i => $"• {i.Dosya.Ad}: {i.HataMesaji}").ToList();
+        if (satirlar.Count == 0) return;
+
+        const int enFazla = 10;
+        string liste = string.Join(Environment.NewLine, satirlar.Take(enFazla));
+        if (satirlar.Count > enFazla)
+            liste += $"{Environment.NewLine}ve {satirlar.Count - enFazla} dosya daha";
+        Uyar(baslik + Environment.NewLine + Environment.NewLine + liste);
+    }
+
+    private bool Sor(string soru) =>
+        MessageBox.Show(this, soru, "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2) == DialogResult.Yes;
 
     private void Uyar(string mesaj) =>
         MessageBox.Show(this, mesaj, "İşlem yapılamadı", MessageBoxButtons.OK, MessageBoxIcon.Warning);

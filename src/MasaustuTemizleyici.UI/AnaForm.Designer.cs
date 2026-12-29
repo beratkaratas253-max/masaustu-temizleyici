@@ -29,6 +29,7 @@ partial class AnaForm
         colHedef = new DataGridViewTextBoxColumn();
         colKural = new DataGridViewTextBoxColumn();
         lblOzet = new Label();
+        btnGeriAl = new Button();
         btnVazgec = new Button();
         btnUygula = new Button();
         ((System.ComponentModel.ISupportInitialize)dgvOnizleme).BeginInit();
@@ -137,9 +138,21 @@ partial class AnaForm
         lblOzet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         lblOzet.Location = new Point(16, 492);
         lblOzet.Name = "lblOzet";
-        lblOzet.Size = new Size(712, 32);
+        lblOzet.Size = new Size(552, 32);
         lblOzet.Text = "Bir klasör seçip Tara düğmesine basın.";
         lblOzet.TextAlign = ContentAlignment.MiddleLeft;
+        // 
+        // btnGeriAl
+        // 
+        btnGeriAl.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        btnGeriAl.Enabled = false;
+        btnGeriAl.Location = new Point(580, 492);
+        btnGeriAl.Name = "btnGeriAl";
+        btnGeriAl.Size = new Size(156, 32);
+        btnGeriAl.TabIndex = 6;
+        btnGeriAl.Text = "Son işlemi geri al";
+        btnGeriAl.UseVisualStyleBackColor = true;
+        btnGeriAl.Click += btnGeriAl_Click;
         // 
         // btnVazgec
         // 
@@ -163,6 +176,7 @@ partial class AnaForm
         btnUygula.TabIndex = 5;
         btnUygula.Text = "Uygula";
         btnUygula.UseVisualStyleBackColor = true;
+        btnUygula.Click += btnUygula_Click;
         // 
         // AnaForm
         // 
@@ -176,6 +190,7 @@ partial class AnaForm
         Controls.Add(btnTara);
         Controls.Add(dgvOnizleme);
         Controls.Add(lblOzet);
+        Controls.Add(btnGeriAl);
         Controls.Add(btnVazgec);
         Controls.Add(btnUygula);
         MinimumSize = new Size(760, 420);
@@ -201,6 +216,7 @@ partial class AnaForm
     private DataGridViewTextBoxColumn colHedef;
     private DataGridViewTextBoxColumn colKural;
     private Label lblOzet;
+    private Button btnGeriAl;
     private Button btnVazgec;
     private Button btnUygula;
 }
