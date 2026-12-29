@@ -6,7 +6,7 @@ Fotoğraf, video ve belgeler kendi klasörlerine toplanır, gereksiz dosyalar ay
 **Ders:** IYZ2209 Nesne Yönelimli Programlama, 2026-2027 Güz
 **Grup:** G27 (Berat Zahid Karataş, Muhammed Ünlü)
 **Proje panosu:** [G27 Masaüstü Temizleyici](https://github.com/users/beratkaratas253-max/projects/1)
-**Durum:** Geliştiriliyor. Tarama, düzenleme, geri alma, kural, kategori, karantina ve geçmiş ekranları çalışıyor.
+**Durum:** v1.0. Tarama, düzenleme, geri alma, kural, kategori, karantina ve geçmiş ekranları çalışıyor.
 
 ## Teknolojiler
 - C#, .NET 10, Windows Forms
