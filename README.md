@@ -5,7 +5,7 @@ Fotoğraf, video ve belgeler kendi klasörlerine toplanır, gereksiz dosyalar ay
 
 **Ders:** IYZ2209 Nesne Yönelimli Programlama, 2026-2027 Güz
 **Grup:** G27 (Berat Zahid Karataş, Muhammed Ünlü)
-**Proje panosu:** eklenecek
+**Proje panosu:** [G27 Masaüstü Temizleyici](https://github.com/users/beratkaratas253-max/projects/1)
 **Durum:** Geliştirme başlıyor
 
 ## Teknolojiler
