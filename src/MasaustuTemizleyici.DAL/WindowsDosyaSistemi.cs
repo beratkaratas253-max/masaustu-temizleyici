@@ -23,8 +23,15 @@ public class WindowsDosyaSistemi : IDosyaSistemi
     // overwrite: false → hedefte aynı adlı dosya varsa üzerine yazmaz, hata verir.
     public void Tasi(string kaynak, string hedef) => File.Move(kaynak, hedef, overwrite: false);
 
-    public void CopKutusunaGonder(string yol) =>
-        FileSystem.DeleteFile(yol, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
+    public void CopKutusunaGonder(string yol)
+    {
+        // USB ve ağ sürücülerinde Geri Dönüşüm Kutusu yoktur, Windows orada kalıcı siler.
+        if (new DriveInfo(Path.GetPathRoot(yol)!).DriveType != DriveType.Fixed)
+            throw new IOException("Bu sürücüde Geri Dönüşüm Kutusu yok, dosya gönderilmedi.");
+
+        // AllDialogs: dosya kutuya sığmayacak kadar büyükse Windows kalıcı silmeden önce sorar.
+        FileSystem.DeleteFile(yol, UIOption.AllDialogs, RecycleOption.SendToRecycleBin, UICancelOption.ThrowException);
+    }
 
     private static DosyaBilgisi BilgiyeCevir(FileInfo dosya) => new(
         dosya.FullName,

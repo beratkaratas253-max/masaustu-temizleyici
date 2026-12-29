@@ -46,8 +46,10 @@ public class Tarama
         _islemler.Add(islem);
     }
 
-    /// <summary>Uygulanmış ve henüz geri alınmamış taramalarda doğrudur.</summary>
-    public bool GeriAlinabilir => Durum is TaramaDurumu.Uygulandi or TaramaDurumu.KismenUygulandi;
+    /// <summary>Uygulanmış ve hedefinde duran en az bir dosyası olan taramalarda doğrudur.</summary>
+    public bool GeriAlinabilir => UygulanmisDurumda && _islemler.Any(i => i.Durum == IslemDurumu.Basarili);
+
+    private bool UygulanmisDurumda => Durum is TaramaDurumu.Uygulandi or TaramaDurumu.KismenUygulandi;
 
     public void Onayla()
     {
@@ -71,7 +73,7 @@ public class Tarama
     /// <summary>K3: Bir tarama yalnızca bir kez geri alınır.</summary>
     public void GeriAl()
     {
-        if (!GeriAlinabilir)
+        if (!UygulanmisDurumda)
             throw new InvalidOperationException("Bu işlem geri alınamaz veya zaten geri alındı.");
         Durum = TaramaDurumu.GeriAlindi;
     }

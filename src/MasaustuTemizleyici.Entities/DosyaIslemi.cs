@@ -55,6 +55,17 @@ public class DosyaIslemi
         HataMesaji = null;
     }
 
+    /// <summary>Dosya karantina klasöründe bekliyorsa doğrudur.</summary>
+    public bool Karantinada => Islem == KuralIslemi.Karantina && Durum == IslemDurumu.Basarili;
+
+    public void CopeGonderildiOlarakIsaretle()
+    {
+        if (!Karantinada)
+            throw new InvalidOperationException($"{Dosya.Ad} karantinada değil.");
+        Durum = IslemDurumu.CopeGonderildi;
+        HataMesaji = null;
+    }
+
     /// <summary>Dosya hâlâ hedefte sayılır, geri alma daha sonra yeniden denenebilir.</summary>
     public void GeriAlinamadi(string neden) => HataMesaji = neden;
 
