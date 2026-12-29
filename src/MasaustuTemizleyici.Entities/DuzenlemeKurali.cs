@@ -6,12 +6,21 @@ namespace MasaustuTemizleyici.Entities;
 /// </summary>
 public abstract class DuzenlemeKurali
 {
-    protected DuzenlemeKurali(string ad, int oncelik, KuralIslemi islem, int? kategoriId)
+    protected DuzenlemeKurali(string ad, int oncelik, KuralIslemi islem, int? kategoriId,
+        IEnumerable<string> uzantilar)
     {
-        Ad = ad;
+        if (string.IsNullOrWhiteSpace(ad))
+            throw new ArgumentException("Kural adı boş bırakılamaz.");
+        if (oncelik < 1)
+            throw new ArgumentException("Öncelik en az 1 olmalıdır.");
+        if (islem == KuralIslemi.Tasi && kategoriId is null)
+            throw new ArgumentException("Taşıma kuralı için kategori seçilmelidir.");
+
+        Ad = ad.Trim();
         Oncelik = oncelik;
         Islem = islem;
-        KategoriId = kategoriId;
+        KategoriId = islem == KuralIslemi.Tasi ? kategoriId : null;
+        Uzantilar = uzantilar.Select(UzantiyiDuzelt).Distinct().ToList().AsReadOnly();
         Aktif = true;
     }
 
@@ -27,5 +36,21 @@ public abstract class DuzenlemeKurali
     /// <summary>Taşıma kurallarında hedef kategori. Karantina kurallarında boştur.</summary>
     public int? KategoriId { get; private set; }
 
+    /// <summary>Boşsa kural bütün uzantılar için geçerlidir.</summary>
+    public IReadOnlyList<string> Uzantilar { get; private set; }
+
+    /// <summary>Dosyanın bu kurala uyup uymadığını söyler. Her kural türü farklı karar verir.</summary>
     public abstract bool Eslesir(DosyaBilgisi dosya, DateTime simdi);
+
+    protected bool UzantiUyuyor(DosyaBilgisi dosya) =>
+        Uzantilar.Count == 0 || Uzantilar.Contains(dosya.Uzanti);
+
+    /// <summary>"JPG", ".jpg" ve " .Jpg " yazımlarını tek biçime (".jpg") getirir.</summary>
+    private static string UzantiyiDuzelt(string uzanti)
+    {
+        string sade = uzanti.Trim().TrimStart('.').ToLowerInvariant();
+        if (sade.Length == 0 || sade.Contains('.') || sade.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+            throw new ArgumentException($"Geçersiz uzantı: '{uzanti}'");
+        return "." + sade;
+    }
 }
