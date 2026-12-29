@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\MasaustuTemizleyici.Entities\MasaustuTemizleyici.Entities.csproj" />
+    <ProjectReference Include="..\MasaustuTemizleyici.BLL\MasaustuTemizleyici.BLL.csproj" />
+    <ProjectReference Include="..\MasaustuTemizleyici.DAL\MasaustuTemizleyici.DAL.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
