@@ -36,7 +36,9 @@ static class Program
 
         var kuralServisi = new KuralServisi(kuralDeposu, kategoriDeposu);
         var kategoriServisi = new KategoriServisi(kategoriDeposu, kuralDeposu);
+        var karantinaServisi = new KarantinaServisi(dosyaSistemi, taramaDeposu);
+        var gecmisServisi = new GecmisServisi(taramaDeposu);
 
-        return new AnaForm(taramaServisi, duzenlemeServisi, kuralServisi, kategoriServisi);
+        return new AnaForm(taramaServisi, duzenlemeServisi, kuralServisi, kategoriServisi, karantinaServisi, gecmisServisi);
     }
 }

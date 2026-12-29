@@ -1,6 +1,5 @@
 using MasaustuTemizleyici.Entities;
 using MasaustuTemizleyici.Entities.Arayuzler;
-using Microsoft.VisualBasic.FileIO;
 
 namespace MasaustuTemizleyici.DAL;
 
@@ -23,8 +22,14 @@ public class WindowsDosyaSistemi : IDosyaSistemi
     // overwrite: false → hedefte aynı adlı dosya varsa üzerine yazmaz, hata verir.
     public void Tasi(string kaynak, string hedef) => File.Move(kaynak, hedef, overwrite: false);
 
-    public void CopKutusunaGonder(string yol) =>
-        FileSystem.DeleteFile(yol, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
+    public void CopKutusunaGonder(string yol)
+    {
+        // USB ve ağ sürücülerinde Geri Dönüşüm Kutusu yoktur, Windows orada kalıcı siler.
+        if (new DriveInfo(Path.GetPathRoot(yol)!).DriveType != DriveType.Fixed)
+            throw new IOException("Bu sürücüde Geri Dönüşüm Kutusu yok, dosya gönderilmedi.");
+
+        GeriDonusumKutusu.Gonder(yol);
+    }
 
     private static DosyaBilgisi BilgiyeCevir(FileInfo dosya) => new(
         dosya.FullName,
