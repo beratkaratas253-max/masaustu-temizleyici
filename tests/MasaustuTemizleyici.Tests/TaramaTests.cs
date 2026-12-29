@@ -7,7 +7,7 @@ public class TaramaTests
     private static readonly DateTime Tarih = new(2026, 12, 30);
 
     private static DosyaIslemi Islem(string yol) =>
-        new(new DosyaBilgisi(yol, 10, Tarih, false), 1, KuralIslemi.Tasi, @"C:\Ornek\Fotograflar\foto.jpg");
+        new(new DosyaBilgisi(yol, 10, Tarih, false), 1, "Fotoğraf", KuralIslemi.Tasi, @"C:\Ornek\Fotograflar\foto.jpg");
 
     [Fact]
     public void YeniTarama_OnizlemeDurumundadir()

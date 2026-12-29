@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\MasaustuTemizleyici.Entities\MasaustuTemizleyici.Entities.csproj" />
     <ProjectReference Include="..\..\src\MasaustuTemizleyici.BLL\MasaustuTemizleyici.BLL.csproj" />
+    <ProjectReference Include="..\..\src\MasaustuTemizleyici.DAL\MasaustuTemizleyici.DAL.csproj" />
   </ItemGroup>
 
 </Project>

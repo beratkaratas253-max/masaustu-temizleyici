@@ -1,16 +1,9 @@
-﻿namespace MasaustuTemizleyici.UI;
+namespace MasaustuTemizleyici.UI;
 
 partial class AnaForm
 {
-    /// <summary>
-    ///  Required designer variable.
-    /// </summary>
     private System.ComponentModel.IContainer components = null;
 
-    /// <summary>
-    ///  Clean up any resources being used.
-    /// </summary>
-    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
     protected override void Dispose(bool disposing)
     {
         if (disposing && (components != null))
@@ -22,18 +15,192 @@ partial class AnaForm
 
     #region Windows Form Designer generated code
 
-    /// <summary>
-    ///  Required method for Designer support - do not modify
-    ///  the contents of this method with the code editor.
-    /// </summary>
     private void InitializeComponent()
     {
-        components = new System.ComponentModel.Container();
+        lblKlasor = new Label();
+        txtKlasor = new TextBox();
+        btnSec = new Button();
+        btnTara = new Button();
+        dgvOnizleme = new DataGridView();
+        colSec = new DataGridViewCheckBoxColumn();
+        colDosya = new DataGridViewTextBoxColumn();
+        colBoyut = new DataGridViewTextBoxColumn();
+        colIslem = new DataGridViewTextBoxColumn();
+        colHedef = new DataGridViewTextBoxColumn();
+        colKural = new DataGridViewTextBoxColumn();
+        lblOzet = new Label();
+        btnVazgec = new Button();
+        btnUygula = new Button();
+        ((System.ComponentModel.ISupportInitialize)dgvOnizleme).BeginInit();
+        SuspendLayout();
+        // 
+        // lblKlasor
+        // 
+        lblKlasor.AutoSize = true;
+        lblKlasor.Location = new Point(16, 21);
+        lblKlasor.Name = "lblKlasor";
+        lblKlasor.Text = "Klasör:";
+        // 
+        // txtKlasor
+        // 
+        txtKlasor.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtKlasor.Location = new Point(72, 17);
+        txtKlasor.Name = "txtKlasor";
+        txtKlasor.Size = new Size(664, 23);
+        txtKlasor.TabIndex = 0;
+        // 
+        // btnSec
+        // 
+        btnSec.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnSec.Location = new Point(748, 14);
+        btnSec.Name = "btnSec";
+        btnSec.Size = new Size(92, 30);
+        btnSec.TabIndex = 1;
+        btnSec.Text = "Seç...";
+        btnSec.UseVisualStyleBackColor = true;
+        btnSec.Click += btnSec_Click;
+        // 
+        // btnTara
+        // 
+        btnTara.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnTara.Location = new Point(852, 14);
+        btnTara.Name = "btnTara";
+        btnTara.Size = new Size(92, 30);
+        btnTara.TabIndex = 2;
+        btnTara.Text = "Tara";
+        btnTara.UseVisualStyleBackColor = true;
+        btnTara.Click += btnTara_Click;
+        // 
+        // dgvOnizleme
+        // 
+        dgvOnizleme.AllowUserToAddRows = false;
+        dgvOnizleme.AllowUserToDeleteRows = false;
+        dgvOnizleme.AllowUserToResizeRows = false;
+        dgvOnizleme.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        dgvOnizleme.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        dgvOnizleme.BackgroundColor = SystemColors.Window;
+        dgvOnizleme.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgvOnizleme.Columns.AddRange(new DataGridViewColumn[] { colSec, colDosya, colBoyut, colIslem, colHedef, colKural });
+        dgvOnizleme.Location = new Point(16, 58);
+        dgvOnizleme.MultiSelect = false;
+        dgvOnizleme.Name = "dgvOnizleme";
+        dgvOnizleme.RowHeadersVisible = false;
+        dgvOnizleme.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dgvOnizleme.Size = new Size(928, 420);
+        dgvOnizleme.TabIndex = 3;
+        dgvOnizleme.CellValueChanged += dgvOnizleme_CellValueChanged;
+        dgvOnizleme.CurrentCellDirtyStateChanged += dgvOnizleme_CurrentCellDirtyStateChanged;
+        // 
+        // colSec
+        // 
+        colSec.FillWeight = 30F;
+        colSec.HeaderText = "Seç";
+        colSec.Name = "colSec";
+        // 
+        // colDosya
+        // 
+        colDosya.FillWeight = 170F;
+        colDosya.HeaderText = "Dosya";
+        colDosya.Name = "colDosya";
+        colDosya.ReadOnly = true;
+        // 
+        // colBoyut
+        // 
+        colBoyut.FillWeight = 60F;
+        colBoyut.HeaderText = "Boyut";
+        colBoyut.Name = "colBoyut";
+        colBoyut.ReadOnly = true;
+        // 
+        // colIslem
+        // 
+        colIslem.FillWeight = 70F;
+        colIslem.HeaderText = "İşlem";
+        colIslem.Name = "colIslem";
+        colIslem.ReadOnly = true;
+        // 
+        // colHedef
+        // 
+        colHedef.FillWeight = 90F;
+        colHedef.HeaderText = "Hedef klasör";
+        colHedef.Name = "colHedef";
+        colHedef.ReadOnly = true;
+        // 
+        // colKural
+        // 
+        colKural.FillWeight = 120F;
+        colKural.HeaderText = "Kural";
+        colKural.Name = "colKural";
+        colKural.ReadOnly = true;
+        // 
+        // lblOzet
+        // 
+        lblOzet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        lblOzet.Location = new Point(16, 492);
+        lblOzet.Name = "lblOzet";
+        lblOzet.Size = new Size(712, 32);
+        lblOzet.Text = "Bir klasör seçip Tara düğmesine basın.";
+        lblOzet.TextAlign = ContentAlignment.MiddleLeft;
+        // 
+        // btnVazgec
+        // 
+        btnVazgec.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        btnVazgec.Enabled = false;
+        btnVazgec.Location = new Point(748, 492);
+        btnVazgec.Name = "btnVazgec";
+        btnVazgec.Size = new Size(92, 32);
+        btnVazgec.TabIndex = 4;
+        btnVazgec.Text = "Vazgeç";
+        btnVazgec.UseVisualStyleBackColor = true;
+        btnVazgec.Click += btnVazgec_Click;
+        // 
+        // btnUygula
+        // 
+        btnUygula.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        btnUygula.Enabled = false;
+        btnUygula.Location = new Point(852, 492);
+        btnUygula.Name = "btnUygula";
+        btnUygula.Size = new Size(92, 32);
+        btnUygula.TabIndex = 5;
+        btnUygula.Text = "Uygula";
+        btnUygula.UseVisualStyleBackColor = true;
+        // 
+        // AnaForm
+        // 
+        AcceptButton = btnTara;
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(960, 540);
+        Controls.Add(lblKlasor);
+        Controls.Add(txtKlasor);
+        Controls.Add(btnSec);
+        Controls.Add(btnTara);
+        Controls.Add(dgvOnizleme);
+        Controls.Add(lblOzet);
+        Controls.Add(btnVazgec);
+        Controls.Add(btnUygula);
+        MinimumSize = new Size(760, 420);
+        Name = "AnaForm";
+        StartPosition = FormStartPosition.CenterScreen;
         Text = "Masaüstü Temizleyici";
+        ((System.ComponentModel.ISupportInitialize)dgvOnizleme).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
     }
 
     #endregion
+
+    private Label lblKlasor;
+    private TextBox txtKlasor;
+    private Button btnSec;
+    private Button btnTara;
+    private DataGridView dgvOnizleme;
+    private DataGridViewCheckBoxColumn colSec;
+    private DataGridViewTextBoxColumn colDosya;
+    private DataGridViewTextBoxColumn colBoyut;
+    private DataGridViewTextBoxColumn colIslem;
+    private DataGridViewTextBoxColumn colHedef;
+    private DataGridViewTextBoxColumn colKural;
+    private Label lblOzet;
+    private Button btnVazgec;
+    private Button btnUygula;
 }

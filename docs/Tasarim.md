@@ -44,7 +44,7 @@ stateDiagram-v2
 | K5 | Bir uzantı aynı anda yalnızca bir etkin uzantı kuralında bulunur | `KuralServisi` |
 | K6 | Etkin kuralı olan kategori pasife alınamaz | `KategoriServisi` |
 | K7 | Önizlemeden sonra silinen veya değişen dosya işlenmez, nedeni kaydedilir; diğerleri devam eder | `DuzenlemeServisi` |
-| K8 | Gizli dosyalar, sistem dosyaları ve kısayollar (`.lnk`) hiç listelenmez | `TaramaServisi` |
+| K8 | Gizli dosyalar, sistem dosyaları ve kısayollar (`.lnk`, `.url`) hiç listelenmez | `TaramaServisi` |
 
 Dosya sistemi ile veritabanı tek işlem (transaction) içinde olamaz. Dosya taşındıktan sonra veritabanı kaydı başarısız olursa dosya eski yerine döndürülür ve kullanıcı uyarılır.
 
