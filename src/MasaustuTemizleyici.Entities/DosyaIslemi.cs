@@ -31,6 +31,28 @@ public class DosyaIslemi
 
     public void DahilEt() => DurumDegistir(IslemDurumu.Haric, IslemDurumu.Bekliyor);
 
+    /// <param name="gercekHedef">Aynı adlı dosya yüzünden planlanan hedeften farklı olabilir.</param>
+    public void BasariliOl(string gercekHedef)
+    {
+        DurumDegistir(IslemDurumu.Bekliyor, IslemDurumu.Basarili);
+        HedefYol = gercekHedef;
+    }
+
+    public void BasarisizOl(string neden)
+    {
+        DurumDegistir(IslemDurumu.Bekliyor, IslemDurumu.Basarisiz);
+        HataMesaji = neden;
+    }
+
+    public void GeriAlindiOlarakIsaretle()
+    {
+        DurumDegistir(IslemDurumu.Basarili, IslemDurumu.GeriAlindi);
+        HataMesaji = null;
+    }
+
+    /// <summary>Dosya hâlâ hedefte sayılır, geri alma daha sonra yeniden denenebilir.</summary>
+    public void GeriAlinamadi(string neden) => HataMesaji = neden;
+
     private void DurumDegistir(IslemDurumu beklenen, IslemDurumu yeni)
     {
         if (Durum == yeni) return;
