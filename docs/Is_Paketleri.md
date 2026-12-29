@@ -1,7 +1,7 @@
 # İş Paketleri
 
-Durum: **taslak**. Muhammed'in onayı alınmadan kesinleşmez. Her satır bir GitHub issue'su olur.
-Herkes kendi paketinin ekranını, kuralını ve veri erişimini birlikte geliştirir; kendi hesabıyla commit ve PR açar, diğeri inceler.
+Bu tablo 29 Aralık 2026'da yapılan başlangıç planıdır; her satır bir GitHub issue'su oldu.
+Uygulamada iki üye aynı bilgisayarda birlikte çalıştı, bu yüzden "Sorumlu" sütunu ilk plandaki dağılımı gösterir.
 
 | No | Paket | Sorumlu | Hedef | Kabul ölçütü | Bağlı olduğu |
 |---|---|---|---|---|---|

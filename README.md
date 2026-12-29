@@ -15,6 +15,8 @@ Fotoğraf, video ve belgeler kendi klasörlerine toplanır, gereksiz dosyalar ay
 
 ## Belgeler
 - [Tasarım](docs/Tasarim.md)
+- [Proje raporu](docs/Proje_Raporu.pdf)
+- [Kullanım senaryoları ve sonuçları](docs/Senaryolar.md)
 - [İş paketleri](docs/Is_Paketleri.md)
 
 ## Kurulum
