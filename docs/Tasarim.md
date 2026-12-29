@@ -1,6 +1,6 @@
 # Masaüstü Temizleyici: Tasarım
 
-G27 | IYZ2209 | Berat Zahid Karataş, Muhammed Ünlü | Durum: grup içinde Berat onayladı, Muhammed'in onayı bekleniyor
+G27 | IYZ2209 | Berat Zahid Karataş, Muhammed Ünlü | Durum: uygulandı
 
 ## 1. Amaç
 Masaüstü veya İndirilenler klasörü dolan bilgisayar kullanıcısı, dosyalarını kendi belirlediği kurallarla düzenler.
@@ -19,7 +19,7 @@ Fotoğraf, video ve belgeler kendi klasörlerine toplanır, gereksiz dosyalar ay
 ```mermaid
 stateDiagram-v2
     [*] --> Onizleme: klasör tarandı
-    Onizleme --> IptalEdildi: vazgeç
+    Onizleme --> [*]: vazgeç (kayıt oluşmaz)
     Onizleme --> Onaylandi: kullanıcı onayladı
     Onaylandi --> Uygulandi: bütün dosyalar işlendi
     Onaylandi --> KismenUygulandi: bazı dosyalar işlenemedi
@@ -81,7 +81,6 @@ classDiagram
         +Onayla()
         +Tamamla()
         +GeriAl()
-        +IptalEt()
     }
     class DosyaIslemi { +KaynakYol +HedefYol +Durum +HataMesaji }
     class IDosyaSistemi { <<interface>> }
@@ -99,6 +98,9 @@ classDiagram
     TaramaServisi --> IKuralDeposu
     KuralServisi --> IKuralDeposu
     KategoriServisi --> IKategoriDeposu
+    KarantinaServisi --> IDosyaSistemi
+    KarantinaServisi --> ITaramaDeposu
+    GecmisServisi --> ITaramaDeposu
 ```
 | Kavram | Neden burada gerekli? |
 |---|---|
@@ -165,6 +167,8 @@ Kurallar ve kategoriler silinmez, pasife alınır; böylece geçmiş kayıtları
 - **Karantina:** bekleyen dosyaları gör, Geri Dönüşüm Kutusu'na gönder
 
 ## 9. Denenecek senaryolar
+Sonuçlar: [Senaryolar.md](Senaryolar.md)
+
 | No | Senaryo | Beklenen |
 |---|---|---|
 | S1 | Fotoğraf ve video içeren klasörü tarayıp uygula | Dosyalar doğru klasörlere gider, geçmişte görünür |
