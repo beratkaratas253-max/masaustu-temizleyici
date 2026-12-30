@@ -73,6 +73,16 @@
 - **Gerçekleşen:** Program yeniden açıldığında kural `.mp3, .wav` uzantılarıyla ve aktif olarak bulundu.
 - **Veritabanı:** Kural ve iki uzantısı kayıtlı.
 
+## Bölüm sunucusunda deneme
+**Tarih:** 31 Aralık 2026. **Ortam:** Bölümün MySQL sunucusu (8.0.46), üniversite VPN'i üzerinden.
+Kodda değişiklik yapılmadı, yalnızca `appsettings.Local.json` içindeki bağlantı değişti. Tablolar aynı betiklerle boş veritabanına kuruldu.
+
+| Adım | Beklenen | Gerçekleşen | Sunucudaki kayıt |
+|---|---|---|---|
+| Klasörü tara ve uygula | 7 dosya taşınır | 7 dosya taşındı | Tarama `Uygulandi`, 7 kayıt `Basarili` |
+| Programı kapat, aç, geçmişten geri al | Dosyalar eski yerine döner | 7 dosya aynı içerikle döndü | Tarama ve 7 kayıt `GeriAlindi` |
+| Kuralı olan "Fotoğraf" kategorisini pasife al | Reddedilir | Uyarı çıktı | Kategori aktif kaldı |
+
 ## Temiz kurulumda bulunan hata
 README'de `Test` bağlantısı tanımlı değilse MySQL testlerinin atlanacağı yazıyordu, ama 8 test hata veriyordu.
 Düzeltildikten sonra aynı kurulumda 74 test geçti, 7 MySQL testi atlandı. `Test` bağlantısı tanımlıyken 81 testin tamamı geçiyor.

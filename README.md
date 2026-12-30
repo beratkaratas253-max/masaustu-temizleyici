@@ -27,7 +27,7 @@ Fotoğraf, video ve belgeler kendi klasörlerine toplanır, gereksiz dosyalar ay
    ```
 3. Bu veritabanı seçiliyken sırayla `database/01_tablolar.sql` ve `database/02_ornek_veri.sql` betiklerini çalıştırın.
 4. `src/MasaustuTemizleyici.UI/appsettings.example.json` dosyasını aynı klasöre `appsettings.Local.json` adıyla kopyalayın.
-   `Server`, `Database`, `User ID` ve `Password` değerlerini doldurun. Bu dosya Git'e girmez.
+   `Server`, `Port`, `Database`, `User ID` ve `Password` değerlerini doldurun. Bölüm sunucusuna kampüs dışından bağlanırken önce üniversitenin VPN'ini açın. Bu dosya Git'e girmez.
 5. Programı başlatın:
    ```
    dotnet run --project src/MasaustuTemizleyici.UI
